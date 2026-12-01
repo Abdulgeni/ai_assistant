@@ -2,6 +2,7 @@ import 'package:ai_assistant/core/config/app_config.dart';
 import 'package:ai_assistant/core/platform/platform_actions.dart';
 import 'package:ai_assistant/domain/chat_repository.dart';
 import 'package:ai_assistant/domain/llm_client.dart';
+import 'package:ai_assistant/domain/voice_engine.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -79,4 +80,12 @@ final class GenerationLock {
 /// Clipboard, share sheet, and external links. Tests override it with a fake.
 final platformActionsProvider = Provider<PlatformActions>(
   (ref) => const DefaultPlatformActions(),
+);
+
+/// Must be overridden in the root `ProviderScope` (the bootstrap wires the
+/// platform engine; tests supply fakes).
+final voiceEngineProvider = Provider<VoiceEngine>(
+  (ref) => throw UnimplementedError(
+    'voiceEngineProvider must be overridden in ProviderScope.',
+  ),
 );

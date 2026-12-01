@@ -1,14 +1,11 @@
 import 'dart:async';
 
-import 'package:ai_assistant/core/localization/l10n.dart';
-import 'package:ai_assistant/core/localization/locale_support.dart';
 import 'package:ai_assistant/domain/entities/chat_message.dart';
 import 'package:ai_assistant/domain/entities/voice_state.dart';
 import 'package:ai_assistant/domain/voice_engine.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
 import 'package:ai_assistant/presentation/providers/chat_notifier.dart';
 import 'package:ai_assistant/presentation/providers/chat_state.dart';
-import 'package:ai_assistant/presentation/providers/conversation_providers.dart';
 import 'package:ai_assistant/presentation/providers/core_providers.dart';
 import 'package:ai_assistant/presentation/providers/streaming_buffer.dart';
 import 'package:ai_assistant/presentation/voice/speech_text.dart';
@@ -33,6 +30,12 @@ VoiceSessionConfig voiceConfigFor(Locale locale) =>
 /// A reply with this many characters and no sentence end is spoken anyway.
 const int _maxPendingChars = 220;
 
+/// The conversation this controller is currently driving, or null when voice
+/// mode is off. Watching this from [VoiceConversationController.build] lets the
+/// notifier re-subscribe to the per-conversation chat provider and the global
+/// streaming buffer whenever voice mode opens or closes.
+final _activeConversationIdProvider = StateProvider<String?>((_) => null);
+
 /// Runs a spoken conversation: listen, send what was said to the chat, speak
 /// the answer sentence by sentence as it streams, then listen again.
 ///
@@ -42,22 +45,15 @@ const int _maxPendingChars = 220;
 /// Engine commands are queued and answered asynchronously, and events can
 /// arrive late. Rules that keep this correct (each was found by simulation):
 ///  * A reply is finished only when the chat is done, no speak command is still
-///    awaiting commit, AND the engine reports it is not speaking: a stale
-///    "finished" from an earlier run can arrive after a newer sentence was queued.
-///  * `Stopped(requested)` only counts if THIS controller asked to stop; it is
-///    otherwise an echo of its own earlier cancel.
+///    awaiting commit, AND the engine reports it is not speaking.
+///  * `Stopped(requested)` only counts if THIS controller asked to stop.
 ///  * Speak commands carry the session epoch, so ones queued before a teardown
 ///    cannot corrupt the pending count.
-///  * Whenever the controller abandons speech or listening (interrupt, OS
-///    interruption) it queues the matching stop BEHIND anything already queued;
-///    and it never queues the microphone behind speech that is pending or
-///    playing.
 class VoiceConversationController extends Notifier<VoiceConversationState> {
   String? _conversationId;
   int _session = 0;
   StreamSubscription<VoiceEngineEvent>? _engineSub;
-  ProviderSubscription<ChatState>? _chatSub;
-  ProviderSubscription<StreamingBufferState>? _bufferSub;
+  bool _disposed = false;
   final SpeechChunker _chunker = SpeechChunker(maxPending: _maxPendingChars);
 
   bool _replyActive = false;
@@ -74,32 +70,45 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
 
   @override
   VoiceConversationState build() {
+    // Guarded by the active-conversation id: when voice mode is off, we do
+    // not attach the chat and buffer listeners.
+    final String? activeId = ref.watch(_activeConversationIdProvider);
+    if (activeId != null) {
+      ref.listen<ChatState>(
+        chatNotifierProvider(activeId),
+        (ChatState? previous, ChatState next) => _onChatChanged(activeId, next),
+      );
+      ref.listen<StreamingBufferState>(
+        streamingBufferProvider,
+        (StreamingBufferState? previous, StreamingBufferState next) =>
+            _onBufferChanged(next),
+      );
+    }
+
     ref.onDispose(() {
+      _disposed = true;
       _session++;
       unawaited(_engineSub?.cancel());
-      _chatSub?.close();
-      _bufferSub?.close();
+      _engineSub = null;
     });
+
     return const VoiceConversationState();
   }
 
   // ------------------------------------------------------------- lifecycle
 
-  /// Opens voice mode for [conversationId]: permissions, language, audio
-  /// session, then starts listening. Calling it again after a permission or
-  /// failure state retries (and may show the permission prompt again).
   Future<void> start(String conversationId) async {
     if (state.phase == VoicePhase.preparing || state.phase == VoicePhase.active) {
       return;
     }
     _conversationId = conversationId;
+    ref.read(_activeConversationIdProvider.notifier).state = conversationId;
     _session++;
     _resetCounters();
     state = const VoiceConversationState(phase: VoicePhase.preparing);
 
-    final VoicePermissionStatus permission =
-        await _engine.requestPermissions();
-    if (!ref.mounted) return;
+    final VoicePermissionStatus permission = await _engine.requestPermissions();
+    if (_disposed) return;
     if (permission != VoicePermissionStatus.granted) {
       state = state.copyWith(
         phase: permission == VoicePermissionStatus.permanentlyDenied ||
@@ -120,7 +129,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
       recognitionLocaleId: config.recognitionLocaleId,
       synthesisLocaleTag: config.synthesisLocaleTag,
     );
-    if (!ref.mounted) return;
+    if (_disposed) return;
     if (!language.recognition) {
       state = state.copyWith(
         phase: VoicePhase.languageUnavailable,
@@ -135,14 +144,14 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     try {
       await _engine.startSession(config);
     } on VoiceException catch (e) {
-      if (!ref.mounted) return;
+      if (_disposed) return;
       state = state.copyWith(
         phase: _phaseFor(e.failure.code),
         failureCode: e.failure.code,
       );
       return;
     }
-    if (!ref.mounted) return;
+    if (_disposed) return;
 
     state = state.copyWith(
       phase: VoicePhase.active,
@@ -155,25 +164,19 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     await _beginListening();
   }
 
-  /// Ends voice mode. Stops speaking, stops listening, ends the audio session.
   Future<void> stop() async {
     _session++;
-    _chatSub?.close();
-    _chatSub = null;
-    _bufferSub?.close();
-    _bufferSub = null;
     await _engineSub?.cancel();
     _engineSub = null;
     await _safeEngine(() => _engine.stopSpeaking());
     await _safeEngine(() => _engine.endSession());
-    if (!ref.mounted) return;
+    if (_disposed) return;
     _resetCounters();
     _conversationId = null;
+    ref.read(_activeConversationIdProvider.notifier).state = null;
     state = const VoiceConversationState();
   }
 
-  /// The user tapped the mic while the assistant is speaking: stop the reply
-  /// and listen again.
   Future<void> interrupt() async {
     if (!state.isActive) return;
     _stopPending = true;
@@ -183,7 +186,6 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     await _beginListening();
   }
 
-  /// Retries after a permission denial by calling [start] again.
   Future<void> retry() async {
     final String? id = _conversationId;
     if (id == null) return;
@@ -199,36 +201,35 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
 
   Future<void> _beginListening() async {
     if (!state.isActive) return;
-    // Never queue the mic behind speech that is pending or playing.
     if (_engine.isSpeaking || _pendingSpeaks > 0) {
       await _safeEngine(() => _engine.stopSpeaking());
     }
-    if (!ref.mounted || !state.isActive) return;
+    if (_disposed || !state.isActive) return;
     await _safeEngine(() => _engine.startListening());
-    if (!ref.mounted || !state.isActive) return;
+    if (_disposed || !state.isActive) return;
     state = state.copyWith(turn: const TurnListening());
   }
 
   void _onEngineEvent(VoiceEngineEvent event) {
-    if (!ref.mounted) return;
+    if (_disposed) return;
     switch (event) {
-      case SessionStateChanged(:final state):
-        if (state is VoiceSessionFailed && this.state.isActive) {
-          this.state = this.state.copyWith(
+      case SessionStateChanged(state: final VoiceSessionState sessionState):
+        if (sessionState is VoiceSessionFailed && state.isActive) {
+          state = state.copyWith(
             phase: VoicePhase.failed,
-            failureCode: state.failure.code,
+            failureCode: sessionState.failure.code,
             turn: const TurnIdle(),
           );
         }
       case RecognitionPartial():
         break;
-      case RecognitionFinal(:final text):
-        if (!this.state.isActive || this.state.turn is! TurnListening) return;
+      case RecognitionFinal(text: final String text):
+        if (!state.isActive || state.turn is! TurnListening) return;
         _emptyRestarts = 0;
         _recognitionFailures = 0;
-        this.state = this.state.copyWith(turn: const TurnThinking());
+        state = state.copyWith(turn: const TurnThinking());
         _sendTranscript(text);
-      case RecognitionStopped(:final reason):
+      case RecognitionStopped(reason: final RecognitionStopReason reason):
         _onRecognitionStopped(reason);
       case PlaybackStarted():
         break;
@@ -240,21 +241,17 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
         _onAudioInterruption();
       case AudioInterruption(began: false):
         break;
-      case EngineFailure(:final failure):
+      case EngineFailure(failure: final VoiceFailure failure):
         _onEngineFailure(failure);
       case BargeInDetected():
         // Half-duplex only: no automatic barge-in.
         break;
     }
   }
-
-  void _onRecognitionStopped(RecognitionStopReason reason) {
     if (!state.isActive) return;
     switch (reason) {
       case RecognitionStopReason.requested:
         if (_stopPending) return;
-        // Stale echo of an earlier cancel: only act when nothing else is
-        // happening and the user is waiting.
         if (state.turn is! TurnListening) return;
         _beginListening();
       case RecognitionStopReason.timeout:
@@ -304,7 +301,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     if (_engine.isSpeaking) return;
     _replyActive = false;
     _replyId = null;
-    if (!ref.mounted) return;
+    if (_disposed) return;
     if (state.turn is! TurnSpeaking && state.turn is! TurnInterrupted) return;
     state = state.copyWith(turn: const TurnIdle());
     _beginListening();
@@ -313,10 +310,9 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
   void _sendTranscript(String transcript) {
     final String? id = _conversationId;
     if (id == null) return;
-    final ChatNotifier notifier =
-        ref.read(chatNotifierProvider(id).notifier);
+    final ChatNotifier notifier = ref.read(chatNotifierProvider(id).notifier);
     if (!notifier.send(transcript)) {
-      if (!ref.mounted) return;
+      if (_disposed) return;
       state = state.copyWith(chatBusy: true, turn: const TurnIdle());
       return;
     }
@@ -325,16 +321,6 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     _replyId = null;
     _pendingSpeaks = 0;
     _chunker.reset();
-    _chatSub?.close();
-    _bufferSub?.close();
-    _chatSub = ref.listenManual<ChatState>(
-      chatNotifierProvider(id),
-      (previous, next) => _onChatChanged(id, next),
-    );
-    _bufferSub = ref.listenManual<StreamingBufferState>(
-      streamingBufferProvider,
-      (previous, next) => _onBufferChanged(next),
-    );
   }
 
   void _onChatChanged(String conversationId, ChatState chat) {
@@ -346,7 +332,6 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
       return;
     }
     _replyComplete = true;
-    // Find the assistant message for this reply.
     final String? targetId = _replyId;
     if (targetId != null) {
       for (final ChatMessage m in chat.messages) {
@@ -383,10 +368,10 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     }
   }
 
-  Future<void> _speakPending(String text) async {
+  void _speakPending(String text) {
     final List<String> sentences = _chunker.add(text);
     for (final String sentence in sentences) {
-      if (!ref.mounted || !state.isActive) return;
+      if (_disposed || !state.isActive) return;
       _pendingSpeaks++;
       final int epoch = _session;
       unawaited(
@@ -399,7 +384,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     }
   }
 
-  PhaseEnumHelpers _phaseFor(VoiceFailureCode code) {
+  VoicePhase _phaseFor(VoiceFailureCode code) {
     switch (code) {
       case VoiceFailureCode.permissionDenied:
         return VoicePhase.permissionDenied;
@@ -432,8 +417,6 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     }
   }
 }
-
-typedef PhaseEnumHelpers = VoicePhase;
 
 final voiceConversationControllerProvider =
     NotifierProvider<VoiceConversationController, VoiceConversationState>(
