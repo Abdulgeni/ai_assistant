@@ -31,9 +31,9 @@ VoiceSessionConfig voiceConfigFor(Locale locale) =>
 const int _maxPendingChars = 220;
 
 /// The conversation this controller is currently driving, or null when voice
-/// mode is off. Watching this from [VoiceConversationController.build] lets the
-/// notifier re-subscribe to the per-conversation chat provider and the global
-/// streaming buffer whenever voice mode opens or closes.
+/// mode is off. Watching this from [VoiceConversationController.build] lets
+/// the notifier re-subscribe to the per-conversation chat provider and the
+/// global streaming buffer whenever voice mode opens or closes.
 final _activeConversationIdProvider = StateProvider<String?>((_) => null);
 
 /// Runs a spoken conversation: listen, send what was said to the chat, speak
@@ -70,8 +70,6 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
 
   @override
   VoiceConversationState build() {
-    // Guarded by the active-conversation id: when voice mode is off, we do
-    // not attach the chat and buffer listeners.
     final String? activeId = ref.watch(_activeConversationIdProvider);
     if (activeId != null) {
       ref.listen<ChatState>(
@@ -110,13 +108,14 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     final VoicePermissionStatus permission = await _engine.requestPermissions();
     if (_disposed) return;
     if (permission != VoicePermissionStatus.granted) {
+      final bool permanent =
+          permission == VoicePermissionStatus.permanentlyDenied ||
+              permission == VoicePermissionStatus.restricted;
       state = state.copyWith(
-        phase: permission == VoicePermissionStatus.permanentlyDenied ||
-                permission == VoicePermissionStatus.restricted
+        phase: permanent
             ? VoicePhase.permissionBlocked
             : VoicePhase.permissionDenied,
-        failureCode: permission == VoicePermissionStatus.permanentlyDenied ||
-                permission == VoicePermissionStatus.restricted
+        failureCode: permanent
             ? VoiceFailureCode.permissionPermanentlyDenied
             : VoiceFailureCode.permissionDenied,
       );
@@ -213,7 +212,8 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
   void _onEngineEvent(VoiceEngineEvent event) {
     if (_disposed) return;
     switch (event) {
-      case SessionStateChanged(state: final VoiceSessionState sessionState):
+      case SessionStateChanged():
+        final VoiceSessionState sessionState = event.state;
         if (sessionState is VoiceSessionFailed && state.isActive) {
           state = state.copyWith(
             phase: VoicePhase.failed,
@@ -223,31 +223,31 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
         }
       case RecognitionPartial():
         break;
-      case RecognitionFinal(text: final String text):
+      case RecognitionFinal():
         if (!state.isActive || state.turn is! TurnListening) return;
         _emptyRestarts = 0;
         _recognitionFailures = 0;
         state = state.copyWith(turn: const TurnThinking());
-        _sendTranscript(text);
-      case RecognitionStopped(reason: final RecognitionStopReason reason):
-        _onRecognitionStopped(reason);
+        _sendTranscript(event.text);
+      case RecognitionStopped():
+        _onRecognitionStopped(event.reason);
       case PlaybackStarted():
         break;
       case PlaybackFinished():
         _onPlaybackEnded();
       case PlaybackCancelled():
         _onPlaybackEnded();
-      case AudioInterruption(began: true):
-        _onAudioInterruption();
-      case AudioInterruption(began: false):
-        break;
-      case EngineFailure(failure: final VoiceFailure failure):
-        _onEngineFailure(failure);
+      case AudioInterruption():
+        if (event.began) _onAudioInterruption();
+      case EngineFailure():
+        _onEngineFailure(event.failure);
       case BargeInDetected():
         // Half-duplex only: no automatic barge-in.
         break;
     }
   }
+
+  void _onRecognitionStopped(RecognitionStopReason reason) {
     if (!state.isActive) return;
     switch (reason) {
       case RecognitionStopReason.requested:
