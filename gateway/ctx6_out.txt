@@ -1,0 +1,13 @@
+== dart-defines ==
+grep: lib: No such file or directory
+== debug manifest ==
+cat: android/app/src/debug/AndroidManifest.xml: No such file or directory
+== devices ==
+Found 3 connected devices:
+  Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.19045.6466]
+  Chrome (web)      • chrome  • web-javascript • Google Chrome 148.0.7778.217
+  Edge (web)        • edge    • web-javascript • Microsoft Edge 158.0.4370.45
+
+Run "flutter emulators" to list and start any available device emulators.
+
+If you expected another device to be detected, please run "flutter doctor" to diagnose potential issues. You may also try increasing the time to wait for connected devices with the "--device-timeout" flag. Visit https://flutter.dev/setup/ for troubleshooting tips.

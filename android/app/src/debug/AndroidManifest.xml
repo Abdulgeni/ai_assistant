@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds only: allow plain http:// to the local dev gateway.
+         Release builds keep Android's default (cleartext blocked). -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

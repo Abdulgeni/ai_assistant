@@ -12,7 +12,6 @@ const BODY_LIMIT_BYTES = 1024 * 1024;
 export function buildServer({ gateway, log = () => {} }) {
   const app = Fastify({
     logger: false,
-    disableRequestLogging: true,
     bodyLimit: BODY_LIMIT_BYTES,
     connectionTimeout: 0,
   });
