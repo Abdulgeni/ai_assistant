@@ -5,9 +5,14 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --env-file=.env src/index.js",
+    "dev-token": "node --env-file=.env scripts/dev_token.js",
+    "smoke": "node scripts/smoke.js",
     "test": "node --test"
   },
   "dependencies": {
+    "fastify": "^5.0.0",
     "jose": "^6.0.0"
   }
 }
