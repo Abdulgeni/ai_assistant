@@ -1,0 +1,573 @@
+v22.16.0
+
+> ai-assistant-gateway@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: constructor requires a provider
+ok 1 - constructor requires a provider
+  ---
+  duration_ms: 4.849
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: body is not an object
+ok 2 - 400 and no provider call: body is not an object
+  ---
+  duration_ms: 1.2593
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: missing conversationId
+ok 3 - 400 and no provider call: missing conversationId
+  ---
+  duration_ms: 0.4987
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: empty messages list
+ok 4 - 400 and no provider call: empty messages list
+  ---
+  duration_ms: 0.3125
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: client may not send a system message
+ok 5 - 400 and no provider call: client may not send a system message
+  ---
+  duration_ms: 0.337
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: empty content
+ok 6 - 400 and no provider call: empty content
+  ---
+  duration_ms: 0.3265
+  type: 'test'
+  ...
+# Subtest: 400 and no provider call: unknown role
+ok 7 - 400 and no provider call: unknown role
+  ---
+  duration_ms: 0.2997
+  type: 'test'
+  ...
+# Subtest: 200 for valid fixture: minimal user message
+ok 8 - 200 for valid fixture: minimal user message
+  ---
+  duration_ms: 8.0641
+  type: 'test'
+  ...
+# Subtest: 200 for valid fixture: arabic history with locale
+ok 9 - 200 for valid fixture: arabic history with locale
+  ---
+  duration_ms: 1.3283
+  type: 'test'
+  ...
+# Subtest: 200 for valid fixture: english locale
+ok 10 - 200 for valid fixture: english locale
+  ---
+  duration_ms: 1.2405
+  type: 'test'
+  ...
+# Subtest: handler uses configured limits
+ok 11 - handler uses configured limits
+  ---
+  duration_ms: 0.3267
+  type: 'test'
+  ...
+# Subtest: SSE headers: event-stream, no-transform, never compressed
+ok 12 - SSE headers: event-stream, no-transform, never compressed
+  ---
+  duration_ms: 0.4254
+  type: 'test'
+  ...
+# Subtest: happy path: heartbeat first, then sources, tokens, one done
+ok 13 - happy path: heartbeat first, then sources, tokens, one done
+  ---
+  duration_ms: 2.7666
+  type: 'test'
+  ...
+# Subtest: the provider receives the system prompt, locale and only role+content
+ok 14 - the provider receives the system prompt, locale and only role+content
+  ---
+  duration_ms: 4.973
+  type: 'test'
+  ...
+# Subtest: without a locale the system prompt carries no language line
+ok 15 - without a locale the system prompt carries no language line
+  ---
+  duration_ms: 4.9376
+  type: 'test'
+  ...
+# Subtest: empty, non-string and unknown provider events are dropped
+ok 16 - empty, non-string and unknown provider events are dropped
+  ---
+  duration_ms: 2.5865
+  type: 'test'
+  ...
+# Subtest: sanitizeSources: titles required, http(s) links only, id fallback by raw index
+ok 17 - sanitizeSources: titles required, http(s) links only, id fallback by raw index
+  ---
+  duration_ms: 2.9901
+  type: 'test'
+  ...
+# Subtest: a sources event with no valid entries produces no frame
+ok 18 - a sources event with no valid entries produces no frame
+  ---
+  duration_ms: 1.6412
+  type: 'test'
+  ...
+# Subtest: a provider that ends without done yields one server_error and no done
+ok 19 - a provider that ends without done yields one server_error and no done
+  ---
+  duration_ms: 1.555
+  type: 'test'
+  ...
+# Subtest: an unexpected provider exception becomes a generic server_error
+ok 20 - an unexpected provider exception becomes a generic server_error
+  ---
+  duration_ms: 3.8629
+  type: 'test'
+  ...
+# Subtest: a synchronous provider failure is also a server_error
+ok 21 - a synchronous provider failure is also a server_error
+  ---
+  duration_ms: 2.289
+  type: 'test'
+  ...
+# Subtest: ProviderError rate_limited keeps a valid retryAfterMs only
+ok 22 - ProviderError rate_limited keeps a valid retryAfterMs only
+  ---
+  duration_ms: 5.0069
+  type: 'test'
+  ...
+# Subtest: ProviderError mapping: upstream_timeout kept, everything else server_error
+ok 23 - ProviderError mapping: upstream_timeout kept, everything else server_error
+  ---
+  duration_ms: 1.7933
+  type: 'test'
+  ...
+# Subtest: done keeps a valid finishReason and omits anything else
+ok 24 - done keeps a valid finishReason and omits anything else
+  ---
+  duration_ms: 2.9799
+  type: 'test'
+  ...
+# Subtest: nothing is emitted after done, and the provider is stopped
+ok 25 - nothing is emitted after done, and the provider is stopped
+  ---
+  duration_ms: 98.2876
+  type: 'test'
+  ...
+# Subtest: an error after tokens is terminal: no done follows
+ok 26 - an error after tokens is terminal: no done follows
+  ---
+  duration_ms: 1.8355
+  type: 'test'
+  ...
+# Subtest: heartbeats keep flowing while the provider is silent
+ok 27 - heartbeats keep flowing while the provider is silent
+  ---
+  duration_ms: 144.5773
+  type: 'test'
+  ...
+# Subtest: upstream idle timeout: heartbeats do not count as progress
+ok 28 - upstream idle timeout: heartbeats do not count as progress
+  ---
+  duration_ms: 110.049
+  type: 'test'
+  ...
+# Subtest: idle timeout fires on time even when heartbeats are much rarer
+ok 29 - idle timeout fires on time even when heartbeats are much rarer
+  ---
+  duration_ms: 63.8389
+  type: 'test'
+  ...
+# Subtest: steady token output for longer than the idle limit is not an idle timeout
+ok 30 - steady token output for longer than the idle limit is not an idle timeout
+  ---
+  duration_ms: 294.2206
+  type: 'test'
+  ...
+# Subtest: steady sources output for longer than the idle limit is not an idle timeout
+ok 31 - steady sources output for longer than the idle limit is not an idle timeout
+  ---
+  duration_ms: 268.8396
+  type: 'test'
+  ...
+# Subtest: max duration ends a stream that never finishes, even while tokens flow
+ok 32 - max duration ends a stream that never finishes, even while tokens flow
+  ---
+  duration_ms: 171.208
+  type: 'test'
+  ...
+# Subtest: client abort ends the stream quietly and stops the provider
+ok 33 - client abort ends the stream quietly and stops the provider
+  ---
+  duration_ms: 29.8326
+  type: 'test'
+  ...
+# Subtest: a consumer that stops reading cancels the provider
+ok 34 - a consumer that stops reading cancels the provider
+  ---
+  duration_ms: 47.6464
+  type: 'test'
+  ...
+# Subtest: an already-aborted signal never calls the provider
+ok 35 - an already-aborted signal never calls the provider
+  ---
+  duration_ms: 0.3689
+  type: 'test'
+  ...
+# Subtest: a stream that is never read never calls the provider
+ok 36 - a stream that is never read never calls the provider
+  ---
+  duration_ms: 15.5705
+  type: 'test'
+  ...
+# Subtest: logs carry counts and outcomes, never content
+ok 37 - logs carry counts and outcomes, never content
+  ---
+  duration_ms: 1.2993
+  type: 'test'
+  ...
+# Subtest: rejections are logged by reason only
+ok 38 - rejections are logged by reason only
+  ---
+  duration_ms: 0.3734
+  type: 'test'
+  ...
+# Subtest: a throwing logger cannot break the stream
+ok 39 - a throwing logger cannot break the stream
+  ---
+  duration_ms: 1.3654
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: token: arabic text
+ok 40 - handler output matches canonical fixture: token: arabic text
+  ---
+  duration_ms: 0.9175
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: token: escaped newline
+ok 41 - handler output matches canonical fixture: token: escaped newline
+  ---
+  duration_ms: 0.4319
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: sources: full entry
+ok 42 - handler output matches canonical fixture: sources: full entry
+  ---
+  duration_ms: 0.6839
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: error: rate_limited with retry
+ok 43 - handler output matches canonical fixture: error: rate_limited with retry
+  ---
+  duration_ms: 0.8223
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: error: server_error
+ok 44 - handler output matches canonical fixture: error: server_error
+  ---
+  duration_ms: 0.4039
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: error: upstream_timeout
+ok 45 - handler output matches canonical fixture: error: upstream_timeout
+  ---
+  duration_ms: 0.4828
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: done: stop
+ok 46 - handler output matches canonical fixture: done: stop
+  ---
+  duration_ms: 0.3529
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: done: length
+ok 47 - handler output matches canonical fixture: done: length
+  ---
+  duration_ms: 0.2177
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: done: content_filter
+ok 48 - handler output matches canonical fixture: done: content_filter
+  ---
+  duration_ms: 0.1985
+  type: 'test'
+  ...
+# Subtest: handler output matches canonical fixture: done: empty object defaults to stop
+ok 49 - handler output matches canonical fixture: done: empty object defaults to stop
+  ---
+  duration_ms: 0.1934
+  type: 'test'
+  ...
+# Subtest: mock: sources, then tokens, then one done
+ok 50 - mock: sources, then tokens, then one done
+  ---
+  duration_ms: 4.1049
+  type: 'test'
+  ...
+# Subtest: mock: replies in Arabic for ar locales, English otherwise
+ok 51 - mock: replies in Arabic for ar locales, English otherwise
+  ---
+  duration_ms: 3.9899
+  type: 'test'
+  ...
+# Subtest: mock: an abort during a delay stops it
+ok 52 - mock: an abort during a delay stops it
+  ---
+  duration_ms: 13.4899
+  type: 'test'
+  ...
+# Subtest: mock: an already-aborted signal produces no tokens
+ok 53 - mock: an already-aborted signal produces no tokens
+  ---
+  duration_ms: 2.1615
+  type: 'test'
+  ...
+# Subtest: mock through the handler: a complete, valid stream
+ok 54 - mock through the handler: a complete, valid stream
+  ---
+  duration_ms: 9.7368
+  type: 'test'
+  ...
+# Subtest: valid fixture: minimal user message
+ok 55 - valid fixture: minimal user message
+  ---
+  duration_ms: 10.5768
+  type: 'test'
+  ...
+# Subtest: valid fixture: arabic history with locale
+ok 56 - valid fixture: arabic history with locale
+  ---
+  duration_ms: 0.5634
+  type: 'test'
+  ...
+# Subtest: valid fixture: english locale
+ok 57 - valid fixture: english locale
+  ---
+  duration_ms: 0.4401
+  type: 'test'
+  ...
+# Subtest: invalid fixture: body is not an object
+ok 58 - invalid fixture: body is not an object
+  ---
+  duration_ms: 0.9582
+  type: 'test'
+  ...
+# Subtest: invalid fixture: missing conversationId
+ok 59 - invalid fixture: missing conversationId
+  ---
+  duration_ms: 0.7739
+  type: 'test'
+  ...
+# Subtest: invalid fixture: empty messages list
+ok 60 - invalid fixture: empty messages list
+  ---
+  duration_ms: 0.2886
+  type: 'test'
+  ...
+# Subtest: invalid fixture: client may not send a system message
+ok 61 - invalid fixture: client may not send a system message
+  ---
+  duration_ms: 2.8724
+  type: 'test'
+  ...
+# Subtest: invalid fixture: empty content
+ok 62 - invalid fixture: empty content
+  ---
+  duration_ms: 0.2539
+  type: 'test'
+  ...
+# Subtest: invalid fixture: unknown role
+ok 63 - invalid fixture: unknown role
+  ---
+  duration_ms: 0.8896
+  type: 'test'
+  ...
+# Subtest: failure reasons are fixed codes that never echo content
+ok 64 - failure reasons are fixed codes that never echo content
+  ---
+  duration_ms: 1.0942
+  type: 'test'
+  ...
+# Subtest: non-object bodies are rejected
+ok 65 - non-object bodies are rejected
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: conversationId: required string of 1..128 chars
+ok 66 - conversationId: required string of 1..128 chars
+  ---
+  duration_ms: 0.5138
+  type: 'test'
+  ...
+# Subtest: messages: must be a non-empty array within the cap
+ok 67 - messages: must be a non-empty array within the cap
+  ---
+  duration_ms: 0.4875
+  type: 'test'
+  ...
+# Subtest: roles: only user and assistant, case-sensitive; system is rejected
+ok 68 - roles: only user and assistant, case-sensitive; system is rejected
+  ---
+  duration_ms: 0.4467
+  type: 'test'
+  ...
+# Subtest: message entries must be objects
+ok 69 - message entries must be objects
+  ---
+  duration_ms: 0.419
+  type: 'test'
+  ...
+# Subtest: content: non-string, empty and whitespace-only are rejected
+ok 70 - content: non-string, empty and whitespace-only are rejected
+  ---
+  duration_ms: 0.3426
+  type: 'test'
+  ...
+# Subtest: content length: 16000 passes, 16001 fails (counted in UTF-16 units)
+ok 71 - content length: 16000 passes, 16001 fails (counted in UTF-16 units)
+  ---
+  duration_ms: 0.3562
+  type: 'test'
+  ...
+# Subtest: total length cap applies across messages, boundary inclusive
+ok 72 - total length cap applies across messages, boundary inclusive
+  ---
+  duration_ms: 0.4784
+  type: 'test'
+  ...
+# Subtest: custom limits override the defaults
+ok 73 - custom limits override the defaults
+  ---
+  duration_ms: 0.4675
+  type: 'test'
+  ...
+# Subtest: locale: valid tags are kept, anything else is dropped without failing
+ok 74 - locale: valid tags are kept, anything else is dropped without failing
+  ---
+  duration_ms: 0.6024
+  type: 'test'
+  ...
+# Subtest: output is rebuilt: unknown keys never pass through
+ok 75 - output is rebuilt: unknown keys never pass through
+  ---
+  duration_ms: 0.4784
+  type: 'test'
+  ...
+# Subtest: the input object is not mutated
+ok 76 - the input object is not mutated
+  ---
+  duration_ms: 0.547
+  type: 'test'
+  ...
+# Subtest: frame has the exact SSE layout
+ok 77 - frame has the exact SSE layout
+  ---
+  duration_ms: 3.0346
+  type: 'test'
+  ...
+# Subtest: heartbeat is a comment line, not an event
+ok 78 - heartbeat is a comment line, not an event
+  ---
+  duration_ms: 1.6619
+  type: 'test'
+  ...
+# Subtest: constants match the contract names
+ok 79 - constants match the contract names
+  ---
+  duration_ms: 0.4423
+  type: 'test'
+  ...
+# Subtest: data is always a single line, whatever the text contains
+ok 80 - data is always a single line, whatever the text contains
+  ---
+  duration_ms: 0.8444
+  type: 'test'
+  ...
+# Subtest: unknown events and non-object payloads are programmer errors
+ok 81 - unknown events and non-object payloads are programmer errors
+  ---
+  duration_ms: 1.3476
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: token: arabic text
+ok 82 - canonical fixture frames round-trip: token: arabic text
+  ---
+  duration_ms: 0.9337
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: token: escaped newline
+ok 83 - canonical fixture frames round-trip: token: escaped newline
+  ---
+  duration_ms: 0.7895
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: sources: full entry
+ok 84 - canonical fixture frames round-trip: sources: full entry
+  ---
+  duration_ms: 0.4813
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: error: rate_limited with retry
+ok 85 - canonical fixture frames round-trip: error: rate_limited with retry
+  ---
+  duration_ms: 2.4113
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: error: unauthorized
+ok 86 - canonical fixture frames round-trip: error: unauthorized
+  ---
+  duration_ms: 1.0955
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: error: server_error
+ok 87 - canonical fixture frames round-trip: error: server_error
+  ---
+  duration_ms: 0.5104
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: error: timeout
+ok 88 - canonical fixture frames round-trip: error: timeout
+  ---
+  duration_ms: 0.2579
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: error: upstream_timeout
+ok 89 - canonical fixture frames round-trip: error: upstream_timeout
+  ---
+  duration_ms: 0.1291
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: done: stop
+ok 90 - canonical fixture frames round-trip: done: stop
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: done: length
+ok 91 - canonical fixture frames round-trip: done: length
+  ---
+  duration_ms: 0.1019
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: done: content_filter
+ok 92 - canonical fixture frames round-trip: done: content_filter
+  ---
+  duration_ms: 0.0878
+  type: 'test'
+  ...
+# Subtest: canonical fixture frames round-trip: done: empty object defaults to stop
+ok 93 - canonical fixture frames round-trip: done: empty object defaults to stop
+  ---
+  duration_ms: 0.0861
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1716.5569

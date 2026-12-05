@@ -1,0 +1,50 @@
+== gateway/ ==
+total 9
+drwxr-xr-x 1 hp 197121  0 Dec  5 21:27 ./
+drwxr-xr-x 1 hp 197121  0 Dec  5 21:27 ../
+-rw-r--r-- 1 hp 197121 86 Dec  5 21:27 package-lock.json
+== any package.json nearby ==
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/Business/al-usra-gemstone-latest-deps/al-usra-gemstone/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/opsflow/apps/docs/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/opsflow/apps/web/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/opsflow/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/abdulgeni-portfolio/.next/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/abdulgeni-portfolio/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai-saas/.next/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai-saas/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai-widget-projects/ai-widget-backend/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai-widget-projects/ai-widget-dashboard/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/bastion/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/chat-widget/.next/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/chat-widget/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/code-review-tool/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/eski-portfolio/.next/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/eski-portfolio/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/invoice-extractor/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/js-summary-api/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/lumen/.next/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/lumen/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/lumen/_legacy/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/mob-app-dev/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/my-portfolio/package.json
+/c/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/opsflow/package.json
+== top level ==
+ai_assistant.iml
+analysis_options.yaml
+analyze_out.txt
+android/
+assets/
+build/
+ctx_out.txt
+ctx2_out.txt
+gateway/
+gateway_out.txt
+ios/
+l10n.yaml
+lib/
+pubspec.lock
+pubspec.yaml
+README.md
+test/
+tool/
+verify_out.txt

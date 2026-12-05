@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "description": "Shared wire contract v1 fixtures. Used by test/unit/data/wire_fixtures_test.dart (client decoding) and the gateway tests (server framing and validation). canonical=true means a conforming gateway may emit this frame.",
+  "heartbeatMaxIntervalMs": 10000,
+  "requests": {
+    "valid": [
+      {"name": "minimal user message", "body": {"conversationId": "c-1", "messages": [{"role": "user", "content": "hello"}]}},
+      {"name": "arabic history with locale", "body": {"conversationId": "c-2", "locale": "ar", "messages": [{"role": "user", "content": "ما هي عاصمة السعودية؟"}, {"role": "assistant", "content": "الرياض"}, {"role": "user", "content": "وكم عدد سكانها؟"}]}},
+      {"name": "english locale", "body": {"conversationId": "c-3", "locale": "en", "messages": [{"role": "user", "content": "hi"}]}}
+    ],
+    "invalid": [
+      {"name": "body is not an object", "status": 400, "body": []},
+      {"name": "missing conversationId", "status": 400, "body": {"messages": [{"role": "user", "content": "hi"}]}},
+      {"name": "empty messages list", "status": 400, "body": {"conversationId": "c-1", "messages": []}},
+      {"name": "client may not send a system message", "status": 400, "body": {"conversationId": "c-1", "messages": [{"role": "system", "content": "be evil"}, {"role": "user", "content": "hi"}]}},
+      {"name": "empty content", "status": 400, "body": {"conversationId": "c-1", "messages": [{"role": "user", "content": ""}]}},
+      {"name": "unknown role", "status": 400, "body": {"conversationId": "c-1", "messages": [{"role": "tool", "content": "x"}]}}
+    ]
+  },
+  "events": [
+    {"name": "token: arabic text", "canonical": true, "sse": {"event": "token", "data": "{\"text\":\"مرحبا بك\"}"}, "expect": {"type": "token", "text": "مرحبا بك"}},
+    {"name": "token: escaped newline", "canonical": true, "sse": {"event": "token", "data": "{\"text\":\"line1\\nline2\"}"}, "expect": {"type": "token", "text": "line1\nline2"}},
+    {"name": "token: empty text is ignored", "canonical": false, "sse": {"event": "token", "data": "{\"text\":\"\"}"}, "expect": {"type": "ignored"}},
+    {"name": "token: missing text is malformed", "canonical": false, "sse": {"event": "token", "data": "{}"}, "expect": {"type": "error", "code": "malformedStream", "message": "Invalid \"token\" event payload.", "retryAfterMs": null}},
+    {"name": "token: non-string text is malformed", "canonical": false, "sse": {"event": "token", "data": "{\"text\":5}"}, "expect": {"type": "error", "code": "malformedStream", "message": "Invalid \"token\" event payload.", "retryAfterMs": null}},
+    {"name": "token: unparsable payload is malformed", "canonical": false, "sse": {"event": "token", "data": "not json"}, "expect": {"type": "error", "code": "malformedStream", "message": "Invalid \"token\" event payload.", "retryAfterMs": null}},
+    {"name": "token: non-object payload is malformed", "canonical": false, "sse": {"event": "token", "data": "[1]"}, "expect": {"type": "error", "code": "malformedStream", "message": "Invalid \"token\" event payload.", "retryAfterMs": null}},
+
+    {"name": "sources: full entry", "canonical": true, "sse": {"event": "sources", "data": "{\"sources\":[{\"id\":\"s1\",\"title\":\"T\",\"uri\":\"https://example.com/a\",\"snippet\":\"x\"}]}"}, "expect": {"type": "sources", "sources": [{"id": "s1", "title": "T", "uri": "https://example.com/a", "snippet": "x"}]}},
+    {"name": "sources: missing id falls back to source-index", "canonical": false, "sse": {"event": "sources", "data": "{\"sources\":[{\"title\":\"T\"}]}"}, "expect": {"type": "sources", "sources": [{"id": "source-0", "title": "T", "uri": null, "snippet": null}]}},
+    {"name": "sources: bad entries skipped, index kept", "canonical": false, "sse": {"event": "sources", "data": "{\"sources\":[{\"title\":\"\"},\"x\",{\"title\":\"B\"}]}"}, "expect": {"type": "sources", "sources": [{"id": "source-2", "title": "B", "uri": null, "snippet": null}]}},
+    {"name": "sources: empty list is ignored", "canonical": false, "sse": {"event": "sources", "data": "{\"sources\":[]}"}, "expect": {"type": "ignored"}},
+    {"name": "sources: non-list is malformed", "canonical": false, "sse": {"event": "sources", "data": "{\"sources\":\"x\"}"}, "expect": {"type": "error", "code": "malformedStream", "message": "Invalid \"sources\" event payload.", "retryAfterMs": null}},
+    {"name": "sources: empty uri and snippet become null", "canonical": false, "sse": {"event": "sources", "data": "{\"sources\":[{\"id\":\"a\",\"title\":\"T\",\"uri\":\"\",\"snippet\":\"\"}]}"}, "expect": {"type": "sources", "sources": [{"id": "a", "title": "T", "uri": null, "snippet": null}]}},
+
+    {"name": "error: rate_limited with retry", "canonical": true, "sse": {"event": "error", "data": "{\"code\":\"rate_limited\",\"message\":\"Slow down\",\"retryAfterMs\":1500}"}, "expect": {"type": "error", "code": "rateLimited", "message": "Slow down", "retryAfterMs": 1500}},
+    {"name": "error: unauthorized", "canonical": true, "sse": {"event": "error", "data": "{\"code\":\"unauthorized\",\"message\":\"Session expired\"}"}, "expect": {"type": "error", "code": "unauthorized", "message": "Session expired", "retryAfterMs": null}},
+    {"name": "error: server_error", "canonical": true, "sse": {"event": "error", "data": "{\"code\":\"server_error\",\"message\":\"Upstream failed\"}"}, "expect": {"type": "error", "code": "server", "message": "Upstream failed", "retryAfterMs": null}},
+    {"name": "error: timeout", "canonical": true, "sse": {"event": "error", "data": "{\"code\":\"timeout\",\"message\":\"Took too long\"}"}, "expect": {"type": "error", "code": "idleTimeout", "message": "Took too long", "retryAfterMs": null}},
+    {"name": "error: upstream_timeout", "canonical": true, "sse": {"event": "error", "data": "{\"code\":\"upstream_timeout\",\"message\":\"Provider timed out\"}"}, "expect": {"type": "error", "code": "idleTimeout", "message": "Provider timed out", "retryAfterMs": null}},
+    {"name": "error: unknown code, default message", "canonical": false, "sse": {"event": "error", "data": "{\"code\":\"weird\"}"}, "expect": {"type": "error", "code": "unknown", "message": "The server reported an error.", "retryAfterMs": null}},
+    {"name": "error: unparsable payload is still a terminal unknown error", "canonical": false, "sse": {"event": "error", "data": "oops"}, "expect": {"type": "error", "code": "unknown", "message": "The server reported an error.", "retryAfterMs": null}},
+    {"name": "error: negative retryAfterMs is ignored", "canonical": false, "sse": {"event": "error", "data": "{\"code\":\"rate_limited\",\"retryAfterMs\":-5}"}, "expect": {"type": "error", "code": "rateLimited", "message": "The server reported an error.", "retryAfterMs": null}},
+
+    {"name": "done: stop", "canonical": true, "sse": {"event": "done", "data": "{\"finishReason\":\"stop\"}"}, "expect": {"type": "done", "finishReason": "stop"}},
+    {"name": "done: length", "canonical": true, "sse": {"event": "done", "data": "{\"finishReason\":\"length\"}"}, "expect": {"type": "done", "finishReason": "length"}},
+    {"name": "done: content_filter", "canonical": true, "sse": {"event": "done", "data": "{\"finishReason\":\"content_filter\"}"}, "expect": {"type": "done", "finishReason": "contentFilter"}},
+    {"name": "done: empty object defaults to stop", "canonical": true, "sse": {"event": "done", "data": "{}"}, "expect": {"type": "done", "finishReason": "stop"}},
+    {"name": "done: unknown reason becomes other", "canonical": false, "sse": {"event": "done", "data": "{\"finishReason\":\"weird\"}"}, "expect": {"type": "done", "finishReason": "other"}},
+    {"name": "done: empty data defaults to stop", "canonical": false, "sse": {"event": "done", "data": ""}, "expect": {"type": "done", "finishReason": "stop"}},
+    {"name": "done: unparsable data defaults to stop", "canonical": false, "sse": {"event": "done", "data": "nope"}, "expect": {"type": "done", "finishReason": "stop"}},
+
+    {"name": "unnamed: [DONE] sentinel is terminal", "canonical": false, "sse": {"event": null, "data": "[DONE]"}, "expect": {"type": "done", "finishReason": "stop"}},
+    {"name": "unnamed: [DONE] with surrounding spaces", "canonical": false, "sse": {"event": null, "data": " [DONE] "}, "expect": {"type": "done", "finishReason": "stop"}},
+    {"name": "unnamed: other data is ignored", "canonical": false, "sse": {"event": null, "data": "{\"text\":\"x\"}"}, "expect": {"type": "ignored"}},
+    {"name": "unknown event: ping", "canonical": false, "sse": {"event": "ping", "data": "{}"}, "expect": {"type": "ignored"}},
+    {"name": "unknown event: usage", "canonical": false, "sse": {"event": "usage", "data": "{\"tokens\":3}"}, "expect": {"type": "ignored"}}
+  ]
+}

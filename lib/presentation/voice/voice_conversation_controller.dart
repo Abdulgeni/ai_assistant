@@ -227,7 +227,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
         if (!state.isActive || state.turn is! TurnListening) return;
         _emptyRestarts = 0;
         _recognitionFailures = 0;
-        state = state.copyWith(turn: const TurnThinking());
+        state = state.copyWith(turn: TurnThinking(transcript: event.text));
         _sendTranscript(event.text);
       case RecognitionStopped():
         _onRecognitionStopped(event.reason);
@@ -307,7 +307,10 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     _beginListening();
   }
 
+  String _lastTranscript = '';
+
   void _sendTranscript(String transcript) {
+    _lastTranscript = transcript;
     final String? id = _conversationId;
     if (id == null) return;
     final ChatNotifier notifier = ref.read(chatNotifierProvider(id).notifier);
@@ -327,7 +330,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     if (!_replyActive) return;
     if (chat.isStreaming) {
       if (state.turn is! TurnSpeaking && state.turn is! TurnThinking) {
-        state = state.copyWith(turn: const TurnThinking());
+        state = state.copyWith(turn: TurnThinking(transcript: _lastTranscript));
       }
       return;
     }

@@ -1,0 +1,11 @@
+v22.16.0
+RTL guard passed: no physical-direction APIs in lib
+Domain purity guard passed: lib/domain is pure.
+npm error code ENOENT
+npm error syscall open
+npm error path C:\Users\hp.DESKTOP-B05N7IQ\Documents\Projects\project\ai_assistant\gateway\package.json
+npm error errno -4058
+npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open 'C:\Users\hp.DESKTOP-B05N7IQ\Documents\Projects\project\ai_assistant\gateway\package.json'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: C:\Users\hp.DESKTOP-B05N7IQ\AppData\Local\npm-cache\_logs\2026-12-05T18_27_10_258Z-debug-0.log

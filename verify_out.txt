@@ -1,0 +1,429 @@
+ lib/presentation/voice/voice_conversation_controller.dart | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+Analyzing ai_assistant...                                       
+No issues found! (ran in 10.3s)
+00:00 +0: loading C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart
+00:00 +0: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink accepts https and http links with a host
+00:00 +1: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink accepts an upper-case scheme and surrounding whitespace
+00:00 +2: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink accepts ports and IP hosts
+00:00 +3: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink refuses dangerous or non-web schemes
+00:00 +4: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink refuses relative links, empty input, and null
+00:00 +5: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink refuses a scheme with no host
+00:00 +6: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/core/platform_actions_test.dart: parseWebLink refuses embedded credentials (a phishing pattern)
+00:00 +7: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: conversations saves, updates by id, and lists most recently updated first
+00:00 +8: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: conversations watchConversations re-emits when the data changes
+00:01 +9: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: conversations renameConversation changes only the title
+00:01 +10: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: conversations deleting a conversation removes its messages only
+00:01 +11: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages round-trips content and sources, oldest first
+00:01 +12: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages a streaming placeholder is upserted in place when completed
+00:01 +13: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages upserting can clear sources
+00:01 +14: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages saving into a missing conversation throws and stores nothing
+00:01 +15: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages saving bumps the conversation forward, never backward
+00:01 +16: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages deleteMessage removes one message
+00:01 +17: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: messages unreadable rows are skipped; an unknown status becomes failed
+00:01 +18: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the default page is the newest 50, oldest first
+00:02 +19: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging beforeMessageId pages upward
+00:02 +20: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: success sources, tokens, done, then the stream closes
+00:02 +21: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +22: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +23: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +24: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +25: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +26: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +27: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +28: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging paging through everything yields each message exactly once
+00:02 +29: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: terminal events silence after headers becomes an idleTimeout error
+00:02 +30: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +31: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +32: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +33: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +34: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +35: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +36: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +37: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: paging the first message, an unknown cursor, or a foreign cursor give an empty page
+00:03 +38: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling aborts the request, with no events and no terminal event
+00:03 +39: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling aborts the request, with no events and no terminal event
+00:03 +40: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling aborts the request, with no events and no terminal event
+00:03 +41: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling aborts the request, with no events and no terminal event
+00:03 +42: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling aborts the request, with no events and no terminal event
+00:03 +43: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) treats Arabic-Indic and Latin digits alike
+00:03 +44: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling while the token is being fetched sends no request
+00:03 +45: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness cancelling while the token is being fetched sends no request
+00:03 +46: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) requires every term to match
+00:03 +47: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness is cold: no request until listened to
+00:03 +48: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) short terms (under 3 characters) still work
+00:03 +49: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness is single-subscription
+00:03 +50: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/gateway_llm_client_test.dart: cancellation and laziness is single-subscription
+00:03 +51: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) blank or whitespace queries return nothing
+00:03 +52: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) no match returns nothing
+00:03 +53: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) limit caps the results
+00:03 +54: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (FTS when available) stays in sync with edits and deletes
+00:03 +55: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) ignores diacritics, hamza, and ta marbuta
+00:03 +56: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) finds words with an attached article or conjunction
+00:03 +57: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) treats Arabic-Indic and Latin digits alike
+00:03 +58: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) is case-insensitive and matches substrings
+00:04 +59: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) requires every term to match
+00:04 +60: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) short terms (under 3 characters) still work
+00:04 +61: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) treats % and _ literally
+00:04 +62: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) blank or whitespace queries return nothing
+00:04 +63: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) no match returns nothing
+00:04 +64: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) limit caps the results
+00:04 +65: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: search (LIKE fallback) stays in sync with edits and deletes
+00:04 +66: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: FTS index reports availability and, when present, tracks the table
+FTS available: true (ok)
+00:04 +67: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: mappers isCommitted is derived from the status
+00:04 +68: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: mappers search text is normalized, content is untouched
+00:04 +69: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: mappers an unknown role is unreadable; an unknown status is failed
+00:04 +70: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/chat_repository_test.dart: mappers sources round-trip and tolerate garbage
+00:05 +71: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 401 maps to unauthorized
+00:05 +72: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 403 maps to unauthorized
+00:05 +73: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 408 maps to idleTimeout
+00:05 +74: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 429 maps to rateLimited
+00:05 +75: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 500 maps to server
+00:05 +76: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 502 maps to server
+00:05 +77: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 503 maps to server
+00:05 +78: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 504 maps to idleTimeout
+00:05 +79: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 400 maps to unknown
+00:05 +80: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status 404 maps to unknown
+00:05 +81: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status carries Retry-After
+00:05 +82: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: HTTP status never copies the response body into the message
+00:05 +83: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: other exceptions network
+00:05 +84: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: other exceptions idle timeout, before and after the response
+00:05 +85: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: other exceptions format and protocol errors are malformed streams
+00:05 +86: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/stream_failure_mapper_test.dart: other exceptions retryability follows the code
+00:05 +87: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: token decodes Arabic text
+00:05 +88: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: token an empty token is ignored
+00:05 +89: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: token a missing, non-string, or unparsable payload is malformed
+00:05 +90: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: sources decodes entries and fills a missing id
+00:05 +91: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: sources entries without a title, or not objects, are skipped
+00:05 +92: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: sources an empty list is ignored
+00:05 +93: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: sources a non-list payload is malformed
+00:05 +94: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: error maps known codes, message, and retryAfterMs
+00:05 +95: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: error every wire code maps to the intended failure code
+00:05 +96: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: error an unparsable payload still yields a terminal unknown error
+00:05 +97: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: error a negative retryAfterMs is ignored
+00:05 +98: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: error a long server message is truncated
+00:05 +99: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: done defaults to stop for empty, empty-object, and bad payloads
+00:05 +100: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: done maps finish reasons
+00:05 +101: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: unnamed and unknown events the [DONE] sentinel is a terminal done
+00:05 +102: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: unnamed and unknown events other unnamed data is ignored
+00:05 +103: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: unnamed and unknown events unknown event names are ignored
+00:05 +104: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: encodeChatRequest sends only role and content, plus conversation id and locale
+00:05 +105: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: encodeChatRequest omits locale when unknown
+00:05 +106: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/data/wire_contract_test.dart: encodeChatRequest rejects a streaming placeholder in debug builds
+00:06 +107: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/fts_probe_test.dart: FTS5 availability probe
+isFtsAvailable: true
+00:06 +108: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: ARB files Arabic has exactly the English message keys
+00:07 +109: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: ARB files placeholders match per message
+00:07 +110: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: ARB files Arabic plural covers every CLDR category
+00:07 +111: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: plurals Arabic: zero, one, two are exact words
+00:07 +112: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: plurals Arabic: 3-10 few, 11-99 many, 100+ other
+00:07 +113: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: plurals English: none, one, many
+00:07 +114: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: failure messages every StreamFailureCode has text in ar
+00:07 +115: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: failure messages every VoiceFailureCode has text in ar
+00:07 +116: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: failure messages every StreamFailureCode has text in en
+00:07 +117: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: failure messages every VoiceFailureCode has text in en
+00:07 +118: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: failure messages Arabic messages are translated, not copied from English
+00:07 +119: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: resolveSupportedLocale uses the first supported device language
+00:07 +120: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: resolveSupportedLocale matches on language code only
+00:07 +121: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: resolveSupportedLocale falls back to Arabic when nothing is supported
+00:07 +122: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: resolveSupportedLocale falls back to Arabic for null or empty device locales
+00:07 +123: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: numerals Latin to Arabic-Indic
+00:07 +124: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: numerals mixed text keeps non-digits
+00:07 +125: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: numerals Arabic-Indic and Persian digits to Latin
+00:07 +126: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: numerals is idempotent
+00:07 +127: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/localization_test.dart: numerals localizeDigits follows the locale
+00:07 +128: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming delivers messages for every byte split, even mid-character
+00:08 +129: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming completes normally without aborting the request
+00:08 +130: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming drops an unterminated trailing event
+00:08 +131: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +132: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +133: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +134: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +135: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +136: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +137: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +138: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +139: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +140: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +141: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +142: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +143: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +144: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +145: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +146: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +147: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +148: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +149: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +150: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +151: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +152: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +153: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +154: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +155: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +156: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +157: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +158: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: streaming heartbeat comments keep the connection alive
+00:08 +159: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_parser_test.dart: chunking never changes the result random streams under random chunkings
+00:08 +160: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_parser_test.dart: chunking never changes the result random streams under random chunkings
+00:08 +161: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures non-2xx becomes SseHttpException with status, body, Retry-After
+00:08 +162: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures non-2xx becomes SseHttpException with status, body, Retry-After
+00:08 +163: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_parser_test.dart: decodeSseBytes (UTF-8) split at every byte boundary, including mid-character
+00:08 +164: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures a non-event-stream 200 becomes SseProtocolException
+00:08 +165: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures a non-event-stream 200 becomes SseProtocolException
+00:08 +166: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures a transport error becomes SseNetworkException
+00:08 +167: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures a transport error becomes SseNetworkException
+00:08 +168: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures a transport error becomes SseNetworkException
+00:08 +169: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures invalid UTF-8 becomes SseFormatException and aborts
+00:08 +170: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: failures an oversized event becomes SseFormatException
+00:09 +171: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation idle timeout after headers aborts the request
+00:09 +172: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation first-byte timeout when headers never arrive
+00:09 +173: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +174: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +175: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +176: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +177: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +178: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +179: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation cancelling the subscription silences the stream
+00:09 +180: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/network/sse_client_test.dart: watchdogs and cancellation is cold: nothing is requested until listened to
+00:10 +181: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: sends everything when it fits
+00:10 +182: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: excludes failed, cancelled, and streaming assistant messages
+00:10 +183: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: keeps the newest messages within the character budget
+00:10 +184: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: never starts with an assistant message
+00:10 +185: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: always includes the newest message, even over budget
+00:10 +186: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: respects maxMessages
+00:10 +187: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: an empty conversation selects nothing
+00:10 +188: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_context_test.dart: counts Arabic by characters
+00:11 +189: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_flow_integration_test.dart: a finished reply survives a restart, with Arabic text and sources
+00:11 +190: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_flow_integration_test.dart: a crash mid-reply comes back as a failed message after restart
+00:12 +191: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: loading loads the newest page and reports whether older ones exist
+00:12 +192: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: loading runs storage recovery before loading
+00:12 +193: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: loading loadOlder prepends pages and ignores overlapping calls
+00:12 +194: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: sending appends the user message and a placeholder, and saves both
+00:12 +195: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: sending refuses blank text, repeated sends, and sends before history loads
+00:12 +196: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming tokens update only the buffer, never the chat state
+00:12 +197: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming done commits the full text once, and saves exactly three times
+00:12 +198: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming sources arrive in state early and are saved with the final message
+00:12 +199: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming a failure after partial text keeps the text on a failed message
+00:12 +200: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming a failure with no text keeps an empty failed message
+00:12 +201: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming done with no content is a failure, not an empty answer
+00:12 +202: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming a stream that closes without a terminal event fails as network
+00:12 +203: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming a stream error (contract violation) cannot hang the UI
+00:12 +204: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: streaming the overall deadline fails a turn that never finishes
+00:13 +205: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: stop keeps partial text as a cancelled message and ignores late events
+00:13 +206: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle collapses whitespace and uses the first non-empty line
+00:13 +207: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle collapses whitespace and uses the first non-empty line
+00:13 +208: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle collapses whitespace and uses the first non-empty line
+00:13 +209: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle collapses whitespace and uses the first non-empty line
+00:13 +210: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: regenerate replaces a completed answer
+00:13 +211: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle blank input gives an empty title
+00:13 +212: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle blank input gives an empty title
+00:13 +213: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle blank input gives an empty title
+00:13 +214: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: regenerate is refused while streaming, and on an empty conversation
+00:13 +215: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: regenerate an old call can never touch the new turn
+00:13 +216: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: regenerate an old call can never touch the new turn
+00:13 +217: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: deriveTitle counts characters, not UTF-16 units (emoji, Arabic)
+00:13 +218: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: failure state dismissFailure clears it and the next send clears it too
+00:13 +219: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: failure state dismissFailure clears it and the next send clears it too
+00:13 +220: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController creates the first conversation when there are none
+00:13 +221: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController creates the first conversation when there are none
+00:13 +222: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController creates the first conversation when there are none
+00:13 +223: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController creates the first conversation when there are none
+00:13 +224: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/chat_notifier_test.dart: one generation at a time the same conversation can start again right after finishing
+00:13 +225: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController opens the most recently updated conversation
+00:13 +226: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController startNewChat reuses the current chat while it is still empty
+00:13 +227: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: ActiveConversationController startNewChat creates a new conversation once the current has messages
+00:13 +228: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: onMessageSent titles an untitled conversation
+00:13 +229: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: onMessageSent never overwrites an existing title
+00:13 +230: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/presentation/conversation_providers_test.dart: onMessageSent ignores blank text and unknown conversations
+00:14 +231: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textPrimary/background >= 7.0:1
+00:14 +232: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textPrimary/surface >= 7.0:1
+00:14 +233: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textPrimary/surfaceRaised >= 7.0:1
+00:14 +234: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textSecondary/background >= 4.5:1
+00:14 +235: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textSecondary/surface >= 4.5:1
+00:14 +236: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textSecondary/surfaceRaised >= 4.5:1
+00:14 +237: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textTertiary/background >= 4.5:1
+00:14 +238: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textTertiary/surface >= 4.5:1
+00:14 +239: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light textTertiary/surfaceRaised >= 4.5:1
+00:14 +240: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onAccent/accent >= 4.5:1
+00:14 +241: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light accent/background >= 4.5:1
+00:14 +242: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light accent/surface >= 4.5:1
+00:15 +243: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onAccentContainer/accentContainer >= 4.5:1
+00:15 +244: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onUserBubble/userBubbleStart >= 4.5:1
+00:15 +245: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onUserBubble/userBubbleEnd >= 4.5:1
+00:15 +246: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onAssistantBubble/assistantBubble >= 7.0:1
+00:15 +247: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light onCode/codeBackground >= 4.5:1
+00:15 +248: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light success/background >= 4.5:1
+00:15 +249: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light warning/background >= 4.5:1
+00:15 +250: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light danger/background >= 4.5:1
+00:15 +251: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light success/surface >= 4.5:1
+00:15 +252: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light warning/surface >= 4.5:1
+00:15 +253: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light danger/surface >= 4.5:1
+00:15 +254: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light outlineStrong/background >= 3.0:1
+00:15 +255: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light outlineStrong/surface >= 3.0:1
+00:15 +256: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light outlineStrong/surfaceRaised >= 3.0:1
+00:15 +257: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light copyWith() with no arguments preserves every color
+00:15 +258: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.light lerp covers every field (t=0 and t=1 return the endpoints)
+00:15 +259: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textPrimary/background >= 7.0:1
+00:15 +260: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textPrimary/surface >= 7.0:1
+00:15 +261: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textPrimary/surfaceRaised >= 7.0:1
+00:15 +262: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textSecondary/background >= 4.5:1
+00:15 +263: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textSecondary/surface >= 4.5:1
+00:15 +264: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textSecondary/surfaceRaised >= 4.5:1
+00:15 +265: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textTertiary/background >= 4.5:1
+00:15 +266: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textTertiary/surface >= 4.5:1
+00:15 +267: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark textTertiary/surfaceRaised >= 4.5:1
+00:15 +268: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onAccent/accent >= 4.5:1
+00:15 +269: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark accent/background >= 4.5:1
+00:15 +270: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark accent/surface >= 4.5:1
+00:15 +271: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onAccentContainer/accentContainer >= 4.5:1
+00:15 +272: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onUserBubble/userBubbleStart >= 4.5:1
+00:15 +273: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onUserBubble/userBubbleEnd >= 4.5:1
+00:15 +274: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onAssistantBubble/assistantBubble >= 7.0:1
+00:15 +275: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark onCode/codeBackground >= 4.5:1
+00:15 +276: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark success/background >= 4.5:1
+00:15 +277: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark warning/background >= 4.5:1
+00:15 +278: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark danger/background >= 4.5:1
+00:15 +279: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark success/surface >= 4.5:1
+00:15 +280: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark warning/surface >= 4.5:1
+00:15 +281: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark danger/surface >= 4.5:1
+00:15 +282: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark outlineStrong/background >= 3.0:1
+00:15 +283: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark outlineStrong/surface >= 3.0:1
+00:15 +284: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark outlineStrong/surfaceRaised >= 3.0:1
+00:15 +285: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark copyWith() with no arguments preserves every color
+00:15 +286: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/theme/app_palette_test.dart: AppPalette.dark lerp covers every field (t=0 and t=1 return the endpoints)
+00:15 +287: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session starts: configures and activates audio, reports Preparing then Active
+00:15 +288: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session reports half-duplex-only capabilities
+00:15 +289: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session refuses full duplex without touching any state
+00:15 +290: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session a denied permission fails the session, and a retry can succeed
+00:15 +291: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session permanently denied and restricted are not recoverable in-app
+00:15 +292: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session each setup failure maps to its own code and releases audio
+00:15 +293: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session a missing speech voice is not fatal
+00:15 +294: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session starting twice is refused
+00:15 +295: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session endSession tears everything down and is idempotent
+00:15 +296: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: session operations outside an active session are refused
+00:15 +297: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening partial then final results become events, and the recognizer is released
+00:15 +298: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening a second final, or a blank one, is ignored
+00:15 +299: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening results from a cancelled listen are dropped
+00:15 +300: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening a stale result from the previous listen never reaches the new one
+00:15 +301: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening an end-of-listen status before this listen began is ignored
+00:15 +302: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening ending with nothing heard is noSpeech, or timeout after the full duration
+00:15 +303: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening stopListening ends with Stopped(requested) when nothing was heard
+00:15 +304: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening recognizer errors map to events and failures
+00:15 +305: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening an error after partial speech keeps what was heard
+00:15 +306: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening starting twice is a no-op, and a failing platform start throws
+00:15 +307: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening a recognizer still live after a final result is cancelled before listening again
+00:15 +308: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: listening sound levels are normalized and throttled
+00:15 +309: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback chunks play in order; Started once, then Finished
+00:15 +310: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback a completion before the chunk started is ignored
+00:15 +311: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback blank text does nothing
+00:15 +312: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback stopSpeaking cancels, clears the queue, and ignores late callbacks
+00:15 +313: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback stopping before playback began still ends the run
+00:15 +314: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback a stale cancel from our own stop does not kill the next utterance
+00:15 +315: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback an OS cancel of playing audio ends the run instead of hanging
+00:15 +316: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback a synthesizer that never starts fails instead of hanging
+00:15 +317: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback a synthesizer error mid-speech fails and ends the run
+00:15 +318: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: playback a synthesizer that refuses the request fails
+00:15 +319: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: half-duplex speaking cancels listening first
+00:15 +320: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: half-duplex listening is refused while speaking
+00:15 +321: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: half-duplex a recognizer still live after a final result is cancelled before speaking
+00:15 +322: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: interruptions a pause-style interruption stops listening and speaking and reports it
+00:15 +323: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: interruptions the end of an interruption re-asserts the audio session
+00:15 +324: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: interruptions headphones unplugged stops speech
+00:15 +325: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: interruptions interruptions outside an active session are ignored
+00:15 +326: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: language and permissions checkLanguage reports both capabilities
+00:15 +327: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: language and permissions checkLanguage does not touch the recognizer without permission
+00:16 +328: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: language and permissions permission calls pass through
+00:16 +329: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: dispose releases everything, closes the streams, and emits nothing after
+00:16 +330: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +331: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +332: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +333: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +334: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +335: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +336: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +337: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +338: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:16 +339: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +340: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +341: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +342: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +343: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +344: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +345: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +346: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +347: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +348: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +349: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +350: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +351: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +352: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +353: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +354: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +355: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +356: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:17 +357: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/unit/voice/platform_voice_engine_test.dart: randomized operations and callbacks keep every invariant
+00:20 +358: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/app_shell_test.dart: Arabic locale: RTL layout with Arabic strings
+00:21 +359: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/app_shell_test.dart: English locale: LTR layout with English strings
+00:22 +360: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/app_shell_test.dart: layout mirrors: the title hugs the start edge
+00:22 +361: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: long-press actions offer copy, share, and regenerate on the newest answer
+00:22 +362: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: long-press actions offer copy, share, and regenerate on the newest answer
+00:23 +363: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: long-press actions offer copy, share, and regenerate on the newest answer
+00:23 +364: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: long-press actions offer copy, share, and regenerate on the newest answer
+00:23 +365: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: long-press actions offer copy, share, and regenerate on the newest answer
+00:25 +366: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:26 +367: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:26 +368: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:26 +369: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:27 +370: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:27 +371: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:27 +372: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: empty state: RTL, Arabic greeting, suggestions
+00:28 +373: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: sources a web source opens only after confirmation
+00:28 +374: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: tapping a suggestion sends it and shows the thinking state
+00:28 +375: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_actions_test.dart: sources a source with an unsafe link is listed but not openable
+00:28 +376: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: streamed tokens appear, and finishing restores the send button
+00:29 +377: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: typing and sending clears the field and shows the message
+00:29 +378: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: a failed reply shows the localized error, and Retry restarts it
+00:29 +379: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/chat_screen_test.dart: stop cancels the request and marks the message stopped
+00:30 +380: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:30 +381: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:31 +382: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:31 +383: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:31 +384: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:32 +385: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: lists conversations, most recent first, untitled as "new chat"
+00:33 +386: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: the most recent conversation opens first
+00:33 +387: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: tapping another conversation opens it and closes the drawer
+00:34 +388: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/design_system_test.dart: GlassSurface blurs the backdrop by default
+00:34 +389: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/design_system_test.dart: GlassSurface blurs the backdrop by default
+00:34 +390: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: confirming deletes the conversation and its messages
+00:34 +391: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/design_system_test.dart: GlassSurface is solid (no blur) in high-contrast mode
+00:34 +392: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting the open conversation switches to the next one
+00:35 +393: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting the open conversation switches to the next one
+00:35 +394: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting the open conversation switches to the next one
+00:35 +395: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting the open conversation switches to the next one
+00:35 +396: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting the open conversation switches to the next one
+00:35 +397: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/design_system_test.dart: Pressable does nothing when disabled
+00:35 +398: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +399: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +400: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +401: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +402: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +403: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +404: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +405: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +406: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:35 +407: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:36 +408: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:36 +409: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:36 +410: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/conversations_drawer_test.dart: deleting a conversation that is streaming stops the reply
+00:37 +411: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: renders headings, emphasis, and lists
+00:38 +412: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: code a fenced block becomes a CodeBlock with its language
+00:38 +413: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: code a fenced block with no language is still a CodeBlock
+00:38 +414: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: code inline code is NOT a CodeBlock
+00:39 +415: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: code the copy button copies exactly the code and confirms briefly
+00:39 +416: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: code the code block stays left-to-right inside an Arabic UI
+00:39 +417: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: links a tap asks first, then opens on confirmation
+00:39 +418: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: links cancelling opens nothing
+00:39 +419: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: links a javascript: link shows no dialog and opens nothing
+00:39 +420: C:/Users/hp.DESKTOP-B05N7IQ/Documents/Projects/project/ai_assistant/test/widget/markdown_content_test.dart: Arabic Markdown renders in an RTL block
+00:39 +421: All tests passed!

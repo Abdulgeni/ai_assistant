@@ -1,0 +1,144 @@
+fixtures OK: 3 valid, 6 invalid, 33 events
+== SseMessage ==
+5-/// One dispatched Server-Sent Event.
+6:final class SseMessage {
+7-  const SseMessage({
+8-    required this.event,
+9-    required this.data,
+10-    this.id,
+11-    this.retry,
+12-  });
+13-
+14-  /// Event type used when the stream does not name one.
+15-  static const String defaultEvent = 'message';
+16-
+17-  /// The `event:` value, or [defaultEvent].
+18-  final String event;
+19-
+20-  /// All `data:` lines joined with `\n`.
+== stream_event.dart ==
+import 'package:ai_assistant/domain/entities/chat_message.dart';
+import 'package:ai_assistant/domain/entities/value_object.dart';
+
+enum StreamFailureCode {
+  unauthorized,
+  rateLimited,
+  network,
+  idleTimeout,
+  server,
+  malformedStream,
+  unknown,
+}
+
+enum FinishReason { stop, length, contentFilter, other }
+
+/// Why a stream failed. [message] is developer-facing English; the UI must map
+/// [code] to a localized string rather than showing [message].
+final class StreamFailure extends ValueObject {
+  const StreamFailure({
+    required this.code,
+    required this.message,
+    this.statusCode,
+    this.retryAfter,
+  });
+
+  final StreamFailureCode code;
+  final String message;
+  final int? statusCode;
+
+  /// Server-suggested wait (e.g. from a 429 `Retry-After`), if any.
+  final Duration? retryAfter;
+
+  bool get isRetryable => switch (code) {
+        StreamFailureCode.rateLimited ||
+        StreamFailureCode.network ||
+        StreamFailureCode.idleTimeout ||
+        StreamFailureCode.server =>
+          true,
+        StreamFailureCode.unauthorized ||
+        StreamFailureCode.malformedStream ||
+        StreamFailureCode.unknown =>
+          false,
+      };
+
+  @override
+  List<Object?> get props =>
+      <Object?>[code, message, statusCode, retryAfter];
+}
+
+/// Normalized events emitted by an [LlmClient] stream.
+sealed class StreamEvent extends ValueObject {
+  const StreamEvent();
+}
+
+/// A chunk of assistant text. [text] is never empty.
+final class TokenEvent extends StreamEvent {
+  const TokenEvent(this.text);
+
+  final String text;
+
+  @override
+  List<Object?> get props => <Object?>[text];
+
+  @override
+  String toString() => 'TokenEvent(chars: ${text.length})';
+}
+
+/// RAG citations. Typically arrives before the first token.
+final class SourcesEvent extends StreamEvent {
+  SourcesEvent(List<SourceReference> sources)
+      : sources = List<SourceReference>.unmodifiable(sources);
+
+  final List<SourceReference> sources;
+
+  @override
+  List<Object?> get props => <Object?>[sources];
+}
+
+/// Terminal failure event. Always the last event of a failed stream.
+final class ErrorEvent extends StreamEvent {
+  const ErrorEvent(this.failure);
+
+  final StreamFailure failure;
+
+  @override
+  List<Object?> get props => <Object?>[failure];
+}
+
+/// Terminal success event. Always the last event of a successful stream.
+final class DoneEvent extends StreamEvent {
+  const DoneEvent({this.finishReason = FinishReason.stop});
+
+  final FinishReason finishReason;
+
+  @override
+  List<Object?> get props => <Object?>[finishReason];
+}
+== failure and finish enums ==
+lib/domain/entities/stream_event.dart:4:enum StreamFailureCode {
+lib/domain/entities/stream_event.dart-5-  unauthorized,
+lib/domain/entities/stream_event.dart-6-  rateLimited,
+lib/domain/entities/stream_event.dart-7-  network,
+lib/domain/entities/stream_event.dart-8-  idleTimeout,
+lib/domain/entities/stream_event.dart-9-  server,
+lib/domain/entities/stream_event.dart-10-  malformedStream,
+lib/domain/entities/stream_event.dart-11-  unknown,
+lib/domain/entities/stream_event.dart-12-}
+lib/domain/entities/stream_event.dart-13-
+lib/domain/entities/stream_event.dart:14:enum FinishReason { stop, length, contentFilter, other }
+lib/domain/entities/stream_event.dart-15-
+lib/domain/entities/stream_event.dart-16-/// Why a stream failed. [message] is developer-facing English; the UI must map
+lib/domain/entities/stream_event.dart-17-/// [code] to a localized string rather than showing [message].
+lib/domain/entities/stream_event.dart:18:final class StreamFailure extends ValueObject {
+lib/domain/entities/stream_event.dart-19-  const StreamFailure({
+lib/domain/entities/stream_event.dart-20-    required this.code,
+lib/domain/entities/stream_event.dart-21-    required this.message,
+lib/domain/entities/stream_event.dart-22-    this.statusCode,
+lib/domain/entities/stream_event.dart-23-    this.retryAfter,
+lib/domain/entities/stream_event.dart-24-  });
+lib/domain/entities/stream_event.dart-25-
+lib/domain/entities/stream_event.dart-26-  final StreamFailureCode code;
+lib/domain/entities/stream_event.dart-27-  final String message;
+lib/domain/entities/stream_event.dart-28-  final int? statusCode;
+lib/domain/entities/stream_event.dart-29-
+lib/domain/entities/stream_event.dart-30-  /// Server-suggested wait (e.g. from a 429 `Retry-After`), if any.
