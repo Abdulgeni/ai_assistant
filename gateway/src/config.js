@@ -11,6 +11,10 @@ const ASYMMETRIC_ALGORITHMS = Object.freeze([
 const DEFAULT_ALGORITHMS = Object.freeze(['RS256', 'ES256']);
 const MIN_HS256_SECRET_BYTES = 32;
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com';
+const GEMINI_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
+
 export function loadConfig(env = process.env, { knownProviders = ['mock'] } = {}) {
   const errors = [];
   const get = (key) => {
@@ -83,6 +87,42 @@ export function loadConfig(env = process.env, { knownProviders = ['mock'] } = {}
     errors.push(`AUTH_MODE "${mode}" is not supported (use jwks or hs256)`);
   }
 
+  let gemini;
+  if (provider === 'gemini' && knownProviders.includes('gemini')) {
+    const apiKey = get('GEMINI_API_KEY');
+    if (apiKey === undefined || !/^\S{16,512}$/.test(apiKey)) {
+      errors.push('GEMINI_API_KEY is required (16-512 characters, no whitespace)');
+    }
+    const model = get('GEMINI_MODEL') ?? DEFAULT_GEMINI_MODEL;
+    if (!GEMINI_MODEL_RE.test(model)) errors.push('GEMINI_MODEL is not a valid model id');
+
+    let baseUrl = DEFAULT_GEMINI_BASE_URL;
+    const baseRaw = get('GEMINI_BASE_URL');
+    if (baseRaw !== undefined) {
+      let url;
+      try {
+        url = new URL(baseRaw);
+      } catch {
+        errors.push('GEMINI_BASE_URL is not a valid URL');
+      }
+      if (url) {
+        const okProtocol = production ? url.protocol === 'https:' : ['https:', 'http:'].includes(url.protocol);
+        if (!okProtocol) {
+          errors.push(production ? 'GEMINI_BASE_URL must be https in production' : 'GEMINI_BASE_URL must be http(s)');
+        } else {
+          baseUrl = `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
+        }
+      }
+    }
+
+    const maxOutputTokens = positiveInt('GEMINI_MAX_OUTPUT_TOKENS', 4096, { min: 16, max: 65_536 });
+    const groundingRaw = get('GEMINI_GROUNDING')?.toLowerCase();
+    if (groundingRaw !== undefined && !['true', 'false'].includes(groundingRaw)) {
+      errors.push('GEMINI_GROUNDING must be true or false');
+    }
+    gemini = { apiKey, model, baseUrl, maxOutputTokens, grounding: groundingRaw === 'true' };
+  }
+
   const port = positiveInt('PORT', 8080, { min: 1, max: 65535 });
   const host = get('HOST') ?? '127.0.0.1';
   const rateLimit = {
@@ -91,5 +131,8 @@ export function loadConfig(env = process.env, { knownProviders = ['mock'] } = {}
   };
 
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, config: { production, port, host, provider, auth, rateLimit } };
+  return {
+    ok: true,
+    config: { production, port, host, provider, auth, rateLimit, ...(gemini ? { gemini } : {}) },
+  };
 }

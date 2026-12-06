@@ -51,3 +51,6 @@ app.*.map.json
 **/*.g.dart
 **/*.freezed.dart
 lib/core/localization/generated/
+
+# scratch output from triage runs
+*_out.txt

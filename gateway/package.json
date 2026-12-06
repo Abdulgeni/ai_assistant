@@ -8,6 +8,7 @@
     "start": "node src/index.js",
     "dev": "node --env-file=.env src/index.js",
     "dev-token": "node --env-file=.env scripts/dev_token.js",
+    "gemini-check": "node --env-file=.env scripts/gemini_check.js",
     "smoke": "node scripts/smoke.js",
     "test": "node --test"
   },

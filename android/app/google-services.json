@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "575638216705",
+    "project_id": "ai-assistant-a0794",
+    "storage_bucket": "ai-assistant-a0794.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575638216705:android:bb4246b2fa3e344f956000",
+        "android_client_info": {
+          "package_name": "com.yourco.ai_assistant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575638216705-fvqdjdkk60d3ckpg7qnvknb49i4kqeqc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzSqiEe5pAqdjv-FbycpMuR7SJixPBYek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575638216705-fvqdjdkk60d3ckpg7qnvknb49i4kqeqc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

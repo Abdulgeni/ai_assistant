@@ -1,15 +1,18 @@
 import 'package:ai_assistant/app.dart';
 import 'package:ai_assistant/core/config/app_config.dart';
 import 'package:ai_assistant/core/localization/l10n.dart';
+import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/domain/entities/chat_message.dart';
 import 'package:ai_assistant/domain/entities/conversation.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
+import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/providers/core_providers.dart';
 import 'package:ai_assistant/presentation/providers/streaming_buffer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/fake_auth_service.dart';
 import 'chat_test_doubles.dart';
 import 'fake_platform_actions.dart';
 
@@ -19,6 +22,9 @@ class ChatAppRig {
   ChatAppRig({this.locale = const Locale('ar')}) {
     container = ProviderContainer(
       overrides: <Override>[
+        authServiceProvider.overrideWithValue(
+          FakeAuthService(user: const AuthUser(uid: 'test')),
+        ),
         chatRepositoryProvider.overrideWithValue(repo),
         llmClientProvider.overrideWithValue(llm),
         platformActionsProvider.overrideWithValue(platform),

@@ -1,7 +1,9 @@
 import 'package:ai_assistant/app.dart';
 import 'package:ai_assistant/core/config/app_config.dart';
 import 'package:ai_assistant/core/localization/l10n.dart';
+import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
+import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/providers/core_providers.dart';
 import 'package:ai_assistant/presentation/providers/streaming_buffer.dart';
 import 'package:ai_assistant/presentation/screens/chat_screen.dart';
@@ -11,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/chat_test_doubles.dart';
+import '../support/fake_auth_service.dart';
 
 const String _arTitle = 'المساعد الذكي';
 const String _enTitle = 'AI Assistant';
@@ -25,6 +28,9 @@ Future<void> _settle(WidgetTester tester) async {
 Future<ProviderContainer> _pumpApp(WidgetTester tester, {Locale? locale}) async {
   final ProviderContainer container = ProviderContainer(
     overrides: <Override>[
+      authServiceProvider.overrideWithValue(
+        FakeAuthService(user: const AuthUser(uid: 'test')),
+      ),
       chatRepositoryProvider.overrideWithValue(InMemoryChatRepository()),
       llmClientProvider.overrideWithValue(FakeLlmClient()),
       appConfigProvider.overrideWithValue(
