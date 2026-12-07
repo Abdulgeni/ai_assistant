@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:ai_assistant/domain/settings_store.dart';
+import 'package:ai_assistant/core/settings/settings_store.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

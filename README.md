@@ -153,6 +153,10 @@ tool/            release-signing and build scripts
 - Firebase hardening: email verification and App Check
 - A settings screen, including the server address after sign-in
 
+## 📄 License
+
+Released under the [MIT License](LICENSE). Fonts and packages used by the app keep their own licenses.
+
 ## 🌙 بالعربية
 
 <div dir="rtl">

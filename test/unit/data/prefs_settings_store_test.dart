@@ -1,5 +1,5 @@
+import 'package:ai_assistant/core/settings/settings_store.dart';
 import 'package:ai_assistant/data/settings/prefs_settings_store.dart';
-import 'package:ai_assistant/domain/settings_store.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

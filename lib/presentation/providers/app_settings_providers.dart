@@ -1,4 +1,4 @@
-import 'package:ai_assistant/domain/settings_store.dart';
+import 'package:ai_assistant/core/settings/settings_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
