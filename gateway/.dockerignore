@@ -1,0 +1,13 @@
+node_modules
+.env
+.env.*
+!.env.example
+test
+testkit
+scripts
+contract
+*.md
+*_out.txt
+.git
+Dockerfile
+.dockerignore
