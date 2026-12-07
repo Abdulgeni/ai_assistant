@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+  <linearGradient id="lo_bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1856"/><stop offset="0.55" stop-color="#1B3EA4"/><stop offset="1" stop-color="#0BA5A4"/>
+  </linearGradient>
+  <radialGradient id="lo_glow" cx="0.5" cy="0.42" r="0.55">
+    <stop offset="0" stop-color="#86B6FF" stop-opacity="0.5"/><stop offset="1" stop-color="#86B6FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="lo_ink" gradientUnits="userSpaceOnUse" x1="0" y1="-210" x2="0" y2="200">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3E2FF"/>
+  </linearGradient>
+  <linearGradient id="lo_gold" gradientUnits="userSpaceOnUse" x1="170" y1="-230" x2="290" y2="-106">
+    <stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFB224"/>
+  </linearGradient>
+  <linearGradient id="lo_spark" gradientUnits="userSpaceOnUse" x1="-130" y1="-140" x2="130" y2="100">
+    <stop offset="0" stop-color="#1B3EA4"/><stop offset="1" stop-color="#0BA5A4"/>
+  </linearGradient>
+  <filter id="lo_blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="lo_clip"><rect width="1024" height="1024" rx="230"/></clipPath></defs>
+<g clip-path="url(#lo_clip)"><rect width="1024" height="1024" fill="url(#lo_bg)"/><rect width="1024" height="1024" fill="url(#lo_glow)"/></g>
+<g transform="translate(503.36 492.56) scale(1.08)">
+  <g transform="translate(14 22)" fill="#050B33" opacity="0.38" filter="url(#lo_blur)"><rect x="-250" y="-210" width="500" height="380" rx="150"/><path d="M -205 150 C -205 212 -228 246 -268 264 C -196 270 -120 240 -66 150 Z"/></g>
+  <g fill="url(#lo_gold)"><circle cx="228" cy="-168" r="62"/></g>
+  <g fill="url(#lo_ink)"><rect x="-250" y="-210" width="500" height="380" rx="150"/><path d="M -205 150 C -205 212 -228 246 -268 264 C -196 270 -120 240 -66 150 Z"/></g>
+  <g fill="url(#lo_spark)"><path d="M -8 -140 Q 15.600000000000001 -45.6 110 -22 Q 15.600000000000001 1.6000000000000014 -8 96 Q -31.6 1.6000000000000014 -126 -22 Q -31.6 -45.6 -8 -140 Z"/></g>
+  <g fill="url(#lo_spark)" opacity="0.9"><path d="M 122 -132 Q 130 -100 162 -92 Q 130 -84 122 -52 Q 114 -84 82 -92 Q 114 -100 122 -132 Z"/><path d="M -120 36 Q -114.8 56.8 -94 62 Q -114.8 67.2 -120 88 Q -125.2 67.2 -146 62 Q -125.2 56.8 -120 36 Z"/></g></g>
+</svg>

@@ -15,8 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/chat_test_doubles.dart';
 import '../support/fake_auth_service.dart';
 
-const String _arTitle = 'المساعد الذكي';
-const String _enTitle = 'AI Assistant';
+const String _arTitle = 'رفيق';
+const String _enTitle = 'Rafiq';
 
 /// Skeleton and thinking loops never settle, so tests advance time with `pump`.
 Future<void> _settle(WidgetTester tester) async {
