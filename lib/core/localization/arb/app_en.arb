@@ -101,5 +101,12 @@
   "authTooManyRequests": "Too many attempts. Try again later.",
   "authUserDisabled": "This account has been disabled.",
   "authNetwork": "No connection. Check your internet and try again.",
-  "authUnknown": "Something went wrong. Please try again."
+  "authUnknown": "Something went wrong. Please try again.",
+  "gatewayAddressTitle": "Server address",
+  "gatewayAddressHelp": "The server this app talks to. Your sign-in is sent to it, so use only a server you trust. Release builds require https.",
+  "gatewayAddressLabel": "Address",
+  "gatewayAddressInvalid": "Enter an address like https://gateway.example.com (no path).",
+  "gatewayAddressSave": "Save",
+  "gatewayAddressReset": "Use default",
+  "gatewayAddressCancel": "Cancel"
 }

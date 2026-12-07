@@ -5,6 +5,7 @@ import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/l10n/auth_messages.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
 import 'package:ai_assistant/presentation/providers/auth_providers.dart';
+import 'package:ai_assistant/presentation/widgets/gateway_url_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -119,6 +120,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: <Widget>[
+          IconButton(
+            tooltip: context.l10n.gatewayAddressTitle,
+            icon: const Icon(Icons.dns_rounded),
+            onPressed: _busy ? null : () => openGatewayUrlDialog(context),
+          ),
           IconButton(
             tooltip: context.l10n.switchLanguage,
             icon: const Icon(Icons.translate_rounded),

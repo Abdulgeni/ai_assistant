@@ -1,3 +1,4 @@
+import 'package:ai_assistant/core/config/app_config.dart';
 import 'package:ai_assistant/core/network/sse_client.dart';
 import 'package:ai_assistant/data/auth/auth_token_provider.dart';
 import 'package:ai_assistant/data/local/app_database.dart';
@@ -6,6 +7,7 @@ import 'package:ai_assistant/data/repositories/chat_repository_impl.dart';
 import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/providers/core_providers.dart';
+import 'package:ai_assistant/presentation/providers/gateway_url_providers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -56,6 +58,13 @@ final authTokenProviderProvider = Provider<AuthTokenProvider>((ref) {
 /// abstract, for the scope of [userId] (null when signed out). `AppHost`
 /// supplies the auth service and user id itself. Tests pass fakes instead.
 List<Override> productionOverrides({String? userId}) => <Override>[
+      // The gateway address the user chose (if any) wins over the built-in one.
+      appConfigProvider.overrideWith(
+        (ref) => withGatewayOverride(
+          AppConfig.fromEnvironment(),
+          ref.watch(gatewayUrlProvider),
+        ),
+      ),
       chatRepositoryProvider.overrideWith(
         (ref) => ChatRepositoryImpl(ref.watch(appDatabaseProvider)),
       ),

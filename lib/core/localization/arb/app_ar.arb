@@ -93,5 +93,12 @@
   "authTooManyRequests": "محاولات كثيرة. حاول مرة أخرى لاحقًا.",
   "authUserDisabled": "تم تعطيل هذا الحساب.",
   "authNetwork": "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.",
-  "authUnknown": "حدث خطأ ما. حاول مرة أخرى."
+  "authUnknown": "حدث خطأ ما. حاول مرة أخرى.",
+  "gatewayAddressTitle": "عنوان الخادم",
+  "gatewayAddressHelp": "الخادم الذي يتصل به التطبيق. يُرسَل إليه رمز تسجيل دخولك، لذا استخدم خادمًا تثق به فقط. نسخ الإصدار تتطلب https.",
+  "gatewayAddressLabel": "العنوان",
+  "gatewayAddressInvalid": "أدخل عنوانًا مثل https://gateway.example.com (بدون مسار).",
+  "gatewayAddressSave": "حفظ",
+  "gatewayAddressReset": "استخدام الافتراضي",
+  "gatewayAddressCancel": "إلغاء"
 }
