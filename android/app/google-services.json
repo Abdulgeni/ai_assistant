@@ -33,6 +33,35 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575638216705:android:98c7f8718ae6601c956000",
+        "android_client_info": {
+          "package_name": "io.github.abdulgeni.aiassistant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575638216705-fvqdjdkk60d3ckpg7qnvknb49i4kqeqc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzSqiEe5pAqdjv-FbycpMuR7SJixPBYek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575638216705-fvqdjdkk60d3ckpg7qnvknb49i4kqeqc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -1,4 +1,4 @@
-package com.yourco.ai_assistant
+package io.github.abdulgeni.aiassistant
 
 import io.flutter.embedding.android.FlutterActivity
 
