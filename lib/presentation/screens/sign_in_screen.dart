@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ai_assistant/core/localization/l10n.dart';
 import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/l10n/auth_messages.dart';
+import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
 import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -101,6 +102,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     });
   }
 
+  void _toggleLanguage() {
+    final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
+    ref
+        .read(localeProvider.notifier)
+        .setLocale(Locale(arabic ? 'en' : 'ar'));
+  }
+
   String? _required(String? value) =>
       value == null || value.trim().isEmpty ? context.l10n.fieldRequired : null;
 
@@ -109,6 +117,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final ThemeData theme = Theme.of(context);
     final AuthFailure? failure = _failure;
     return Scaffold(
+      appBar: AppBar(
+        actions: <Widget>[
+          IconButton(
+            tooltip: context.l10n.switchLanguage,
+            icon: const Icon(Icons.translate_rounded),
+            onPressed: _toggleLanguage,
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
