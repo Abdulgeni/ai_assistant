@@ -8,6 +8,7 @@ import 'package:ai_assistant/core/theme/widgets/pressable.dart';
 import 'package:ai_assistant/domain/entities/chat_message.dart';
 import 'package:ai_assistant/presentation/a11y/chat_announcements.dart';
 import 'package:ai_assistant/presentation/providers/app_settings_providers.dart';
+import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/providers/chat_notifier.dart';
 import 'package:ai_assistant/presentation/providers/chat_state.dart';
 import 'package:ai_assistant/presentation/providers/conversation_providers.dart';
@@ -55,6 +56,11 @@ class ChatScreen extends ConsumerWidget {
             semanticLabel: l10n.switchTheme,
             onPressed: () => _toggleTheme(context, ref),
             child: const Icon(Icons.brightness_6_rounded, size: AppSizes.iconMd),
+          ),
+          Pressable(
+            semanticLabel: l10n.signOut,
+            onPressed: () => unawaited(ref.read(authServiceProvider).signOut()),
+            child: const Icon(Icons.logout_rounded, size: AppSizes.iconMd),
           ),
         ],
       ),

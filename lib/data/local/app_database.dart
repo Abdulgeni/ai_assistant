@@ -1,3 +1,4 @@
+import 'package:ai_assistant/data/local/database_naming.dart';
 import 'package:ai_assistant/data/local/tables/chat_tables.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
@@ -6,8 +7,10 @@ part 'app_database.g.dart';
 
 @DriftDatabase(tables: [Conversations, ChatMessages])
 class AppDatabase extends _$AppDatabase {
-  /// Production database (stored by drift_flutter as `ai_assistant.sqlite`).
-  AppDatabase() : super(driftDatabase(name: 'ai_assistant'));
+  /// One database file per signed-in user (see [databaseNameForUser]), so
+  /// people sharing a device never see each other's chats.
+  AppDatabase.forUser(String userId)
+      : super(driftDatabase(name: databaseNameForUser(userId)));
 
   /// For tests: pass `NativeDatabase.memory()`.
   AppDatabase.forTesting(super.executor);

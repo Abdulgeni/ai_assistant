@@ -44,7 +44,7 @@ class FakeAuthService implements AuthService {
     calls.add('signIn:$email');
     final AuthException? failure = _takeFailure();
     if (failure != null) throw failure;
-    _setUser(AuthUser(uid: 'u1', email: email));
+    _setUser(AuthUser(uid: 'uid-$email', email: email));
   }
 
   @override
@@ -55,7 +55,7 @@ class FakeAuthService implements AuthService {
     calls.add('signUp:$email');
     final AuthException? failure = _takeFailure();
     if (failure != null) throw failure;
-    _setUser(AuthUser(uid: 'u1', email: email));
+    _setUser(AuthUser(uid: 'uid-$email', email: email));
   }
 
   @override

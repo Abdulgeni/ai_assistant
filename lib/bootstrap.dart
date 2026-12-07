@@ -1,6 +1,5 @@
 import 'package:ai_assistant/core/network/sse_client.dart';
 import 'package:ai_assistant/data/auth/auth_token_provider.dart';
-import 'package:ai_assistant/data/auth/firebase_auth_service.dart';
 import 'package:ai_assistant/data/local/app_database.dart';
 import 'package:ai_assistant/data/repositories/ai_repository_impl.dart';
 import 'package:ai_assistant/data/repositories/chat_repository_impl.dart';
@@ -8,12 +7,18 @@ import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/providers/core_providers.dart';
 import 'package:dio/dio.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// The signed-in user's own database. With nobody signed in there is no
+/// database at all: failing here is deliberate, so chats can never end up in
+/// a file shared between users.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final AppDatabase database = AppDatabase();
+  final String? userId = ref.watch(currentUserIdProvider);
+  if (userId == null) {
+    throw StateError('The chat database needs a signed-in user.');
+  }
+  final AppDatabase database = AppDatabase.forUser(userId);
   ref.onDispose(database.close);
   return database;
 });
@@ -48,11 +53,9 @@ final authTokenProviderProvider = Provider<AuthTokenProvider>((ref) {
 });
 
 /// The real implementations of the dependencies `core_providers.dart` leaves
-/// abstract. Tests pass fakes instead of calling this.
-List<Override> productionOverrides() => <Override>[
-      authServiceProvider.overrideWith(
-        (ref) => FirebaseAuthService(FirebaseAuth.instance),
-      ),
+/// abstract, for the scope of [userId] (null when signed out). `AppHost`
+/// supplies the auth service and user id itself. Tests pass fakes instead.
+List<Override> productionOverrides({String? userId}) => <Override>[
       chatRepositoryProvider.overrideWith(
         (ref) => ChatRepositoryImpl(ref.watch(appDatabaseProvider)),
       ),

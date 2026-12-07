@@ -3,7 +3,6 @@ import 'package:ai_assistant/domain/auth_service.dart';
 import 'package:ai_assistant/presentation/providers/auth_providers.dart';
 import 'package:ai_assistant/presentation/screens/auth_gate.dart';
 import 'package:ai_assistant/presentation/screens/sign_in_screen.dart';
-import 'package:ai_assistant/presentation/widgets/auth/sign_out_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +19,6 @@ Widget _app(FakeAuthService auth, {Locale locale = const Locale('en')}) =>
         home: const AuthGate(
           signedIn: Scaffold(
             body: Center(child: Text('CHAT-SCREEN')),
-            floatingActionButton: SignOutButton(),
           ),
         ),
       ),
@@ -72,7 +70,7 @@ void main() {
     expect(auth.calls, <String>['signIn:a@b.co']);
     expect(find.text('CHAT-SCREEN'), findsOneWidget);
 
-    await tester.tap(find.byType(SignOutButton));
+    await auth.signOut();
     await tester.pumpAndSettle();
     expect(auth.calls.last, 'signOut');
     expect(find.byType(SignInScreen), findsOneWidget);
